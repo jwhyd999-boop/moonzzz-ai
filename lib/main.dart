@@ -6,6 +6,8 @@ import 'brand.dart';
 import 'sections.dart';
 import 'screens/agents_screen.dart';
 import 'screens/chat_screen.dart';
+import 'screens/code_lab_screen.dart';
+import 'screens/factory_screen.dart';
 import 'screens/documents_screen.dart';
 import 'screens/projects_screen.dart';
 import 'screens/research_screen.dart';
@@ -219,6 +221,10 @@ class _AppShellState extends State<AppShell> {
         return const ProjectsScreen();
       case 'agents':
         return const AgentsScreen();
+      case 'factory':
+        return const FactoryScreen();
+      case 'code':
+        return const CodeLabScreen();
       default:
         return PlaceholderScreen(section: section);
     }
