@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brand.dart';
 import 'sections.dart';
+import 'screens/agents_screen.dart';
 import 'screens/chat_screen.dart';
 import 'screens/documents_screen.dart';
 import 'screens/projects_screen.dart';
@@ -216,6 +217,8 @@ class _AppShellState extends State<AppShell> {
         return const DocumentsScreen();
       case 'projects':
         return const ProjectsScreen();
+      case 'agents':
+        return const AgentsScreen();
       default:
         return PlaceholderScreen(section: section);
     }
