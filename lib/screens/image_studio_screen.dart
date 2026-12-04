@@ -67,7 +67,7 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
       );
       final res = await http.get(uri).timeout(const Duration(seconds: 20));
       if (res.statusCode == 200) {
-        final out = res.body.trim().replaceAll(RegExp(r'^["\']|["\']$'), '').trim();
+        final out = res.body.trim().replaceAll(RegExp(r'''^["']|["']$'''), '').trim();
         if (out.isNotEmpty && out.length < 600) return out;
       }
     } catch (_) {}
