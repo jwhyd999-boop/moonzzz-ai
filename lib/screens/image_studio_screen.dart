@@ -96,7 +96,7 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
     final dir = await getTemporaryDirectory();
     final path = '${dir.path}/moonzzz-${DateTime.now().millisecondsSinceEpoch}.jpg';
     await XFile.fromData(bytes, mimeType: 'image/jpeg', name: path.split('/').last).saveTo(path);
-    await SharePlus.instance.share(ShareParams(files: [XFile(path)], text: _lastPrompt ?? 'MoOnZzz AI'));
+    await Share.shareXFiles([XFile(path)], text: _lastPrompt ?? 'MoOnZzz AI');
   }
 
   @override
