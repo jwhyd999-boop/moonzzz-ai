@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'brand.dart';
 import 'sections.dart';
 import 'screens/chat_screen.dart';
+import 'screens/documents_screen.dart';
+import 'screens/projects_screen.dart';
+import 'screens/research_screen.dart';
 import 'screens/video_screen.dart';
 import 'screens/voice_screen.dart';
 import 'screens/home_screen.dart';
@@ -173,6 +176,18 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Deep link for web builds and screenshots: ?section=voice opens that
+    // section directly. Native builds ignore it.
+    final wanted = Uri.base.queryParameters['section'];
+    if (wanted != null) {
+      final i = sections.indexWhere((s) => s.id == wanted);
+      if (i >= 0) _index = i;
+    }
+  }
   static const _primary = ['home', 'image', 'chat', 'settings'];
 
   void _open(String id) {
@@ -195,6 +210,12 @@ class _AppShellState extends State<AppShell> {
         return const VoiceScreen();
       case 'video':
         return const VideoScreen();
+      case 'research':
+        return const ResearchScreen();
+      case 'documents':
+        return const DocumentsScreen();
+      case 'projects':
+        return const ProjectsScreen();
       default:
         return PlaceholderScreen(section: section);
     }

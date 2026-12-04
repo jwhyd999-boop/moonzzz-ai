@@ -159,7 +159,7 @@ class _ChatScreenState extends State<ChatScreen> {
       var content = ((body['choices'] as List?)?.first as Map?)?['message']?['content']?.toString().trim();
       content = content
           ?.replaceAll(RegExp(r'\*\*(.+?)\*\*'), r'$1')
-          .replaceAll(RegExp(r'(?m)^\s*[*-]\s+'), '• ')
+          .replaceAll(RegExp(r'^\s*[*-]\s+', multiLine: true), '• ')
           .replaceAll('`', '')
           .trim();
       final reply = content;

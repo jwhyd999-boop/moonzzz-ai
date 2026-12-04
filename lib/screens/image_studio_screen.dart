@@ -1,9 +1,13 @@
 import 'dart:typed_data';
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../brand.dart';
@@ -112,6 +116,7 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
         _lastPrompt = usedPrompt;
         _waitNote = null;
       });
+      await _saveToGallery(res.bodyBytes, usedPrompt);
       HapticFeedback.lightImpact();
     } catch (e) {
       setState(() {
@@ -120,6 +125,23 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
       });
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Every generated image is stored on the device and listed in Projects.
+  Future<void> _saveToGallery(Uint8List bytes, String prompt) async {
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final file = File('${dir.path}/moonzzz-${DateTime.now().millisecondsSinceEpoch}.jpg');
+      await file.writeAsBytes(bytes);
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString('gallery');
+      final list = raw == null ? <Map<String, dynamic>>[] : (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+      list.add({'p': file.path, 'q': prompt, 't': DateTime.now().toIso8601String()});
+      final trimmed = list.length > 120 ? list.sublist(list.length - 120) : list;
+      await prefs.setString('gallery', jsonEncode(trimmed));
+    } catch (_) {
+      // Storage is best-effort: a failed save must never break generation.
     }
   }
 
