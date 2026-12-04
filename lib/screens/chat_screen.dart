@@ -162,11 +162,12 @@ class _ChatScreenState extends State<ChatScreen> {
           .replaceAll(RegExp(r'(?m)^\s*[*-]\s+'), '• ')
           .replaceAll('`', '')
           .trim();
-      if (content == null || content.isEmpty) {
+      final reply = content;
+      if (reply == null || reply.isEmpty) {
         throw Exception('رد فاضي');
       }
       setState(() {
-        _messages.add(ChatMessage(fromUser: false, text: content, at: DateTime.now()));
+        _messages.add(ChatMessage(fromUser: false, text: reply, at: DateTime.now()));
         _note = null;
       });
       HapticFeedback.lightImpact();
