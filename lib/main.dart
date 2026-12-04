@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'brand.dart';
 import 'sections.dart';
 import 'screens/chat_screen.dart';
+import 'screens/video_screen.dart';
+import 'screens/voice_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/image_studio_screen.dart';
 import 'screens/placeholder_screen.dart';
@@ -189,6 +191,10 @@ class _AppShellState extends State<AppShell> {
         return const SettingsScreen();
       case 'chat':
         return const ChatScreen();
+      case 'voice':
+        return const VoiceScreen();
+      case 'video':
+        return const VideoScreen();
       default:
         return PlaceholderScreen(section: section);
     }

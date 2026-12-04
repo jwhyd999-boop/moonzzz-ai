@@ -13,6 +13,9 @@
 - **الإعدادات** — الوضع الداكن/الفاتح، تبديل اللغة عربي/إنجليزي (الواجهة عربية أولاً مع دعم RTL)، ومعلومات النسخة.
 - **شاشة البداية** — انتقال سينمائي حقيقي (بدون شريط تقدّم وهمي).
 - **التنقّل** — شريط سفلي زجاجي + لوحة أقسام قابلة للسحب.
+- **المحادثة الذكية** — شات حقيقي مجاني بدون مفتاح (Pollinations). الحد: رد كل ٤٥ ثانية، والتطبيق بيقولك وبيستنى.
+- **معمل الصوت** — تحويل النص لصوت على الجهاز نفسه (TTS)، عربي وإنجليزي، بدون سيرفر ولا مفتاح.
+- **استوديو الفيديو** — بيشتغل بمفتاحك من fal.ai. من غير مفتاح مفيش توليد، والشاشة بتقول كده.
 
 ## ما لم يُبنَ بعد (ويقولها التطبيق بصراحة)
 
@@ -63,13 +66,16 @@ MoOnZzz AI is a native Android app built with Flutter. This repository is the co
 - **Settings** — dark/light theme, Arabic/English switch (Arabic-first UI with RTL), version info.
 - **Splash** — a real cinematic entry transition, not a fake progress bar.
 - **Navigation** — glass bottom bar plus a draggable sections sheet.
+- **AI Chat** — real keyless chat (Pollinations). One reply every 45 seconds; the app says so and waits instead of faking a fast answer.
+- **Voice Lab** — on-device text to speech, Arabic and English, no server, no key.
+- **Video Studio** — works with your own fal.ai key. Without a key there is no generation, and the screen says exactly that.
 
 ## What is not built yet (and says so in the app)
 
 Every remaining section is visible and labelled **"not built yet"**. No dead buttons, no fake progress, no simulated AI responses.
 
-- Video (needs an API key from fal or Replicate; no permanently free tier exists)
-- Music, voice, editing, translation, post-production, face enhance, upscale, avatar, templates, marketplace, admin, accounts.
+- Video needs a paid key (fal) - the screen is built, the provider is not free
+- Music, editing, translation, post-production, face enhance, upscale, avatar, templates, marketplace, admin, agents, research, documents, accounts.
 
 
 ## Signing (required for updates)
