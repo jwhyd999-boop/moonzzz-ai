@@ -36,6 +36,16 @@ flutter build apk --release # ملف APK للنشر
 
 Midnight Navy `#090D1C` · Deep Black `#08090E` · Chrome Silver `#DCE3F2` · Electric Blue `#547CFF` · Cosmic Violet `#9366FF` · Soft White `#F7F8FC`
 
+
+## التوقيع (مهم للتحديثات)
+
+ملف الـ APK المنشور موقّع بمفتاح إصدار خاص بـ MoOnZzz AI. المفتاح ومساراته مش موجودين في المستودع (لأسباب أمنية)، ومكانهم:
+
+- الملف: `android/app/moonzzz-release.jks`
+- الإعدادات: `android/key.properties` (كلمة السر + الاسم المستعار `moonzzz`)
+
+**من غير نفس المفتاح، أي تحديث جديد مش هيتثبت فوق النسخة القديمة على الموبايل.** لازم تحتفظ بالملف والكلمة السر في مكان آمن.
+
 </div>
 
 ---
@@ -60,6 +70,16 @@ Every remaining section is visible and labelled **"not built yet"**. No dead but
 
 - Video (needs an API key from fal or Replicate; no permanently free tier exists)
 - Music, voice, editing, translation, post-production, face enhance, upscale, avatar, templates, marketplace, admin, accounts.
+
+
+## Signing (required for updates)
+
+The published APK is signed with a MoOnZzz AI release key. The keystore is deliberately not in this repository:
+
+- Keystore: `android/app/moonzzz-release.jks`
+- Config: `android/key.properties` (password + alias `moonzzz`)
+
+**Without that exact keystore, a new build will not install over the existing app on the phone.** Keep the file and its password somewhere safe.
 
 ## Build
 

@@ -55,6 +55,25 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
     return 'https://image.pollinations.ai/prompt/${Uri.encodeComponent(prompt)}?$query';
   }
 
+  static final _arabic = RegExp(r'[\u0600-\u06FF]');
+
+  /// Real translation through Pollinations' text endpoint. Falls back to the
+  /// original prompt when it is unreachable - never invents a translation.
+  Future<String> _toEnglish(String prompt) async {
+    if (!_arabic.hasMatch(prompt)) return prompt;
+    try {
+      final uri = Uri.parse(
+        'https://text.pollinations.ai/${Uri.encodeComponent('Translate to English. Output only the translation, no quotes, no explanation: $prompt')}',
+      );
+      final res = await http.get(uri).timeout(const Duration(seconds: 20));
+      if (res.statusCode == 200) {
+        final out = res.body.trim().replaceAll(RegExp(r'^["\']|["\']$'), '').trim();
+        if (out.isNotEmpty && out.length < 600) return out;
+      }
+    } catch (_) {}
+    return prompt;
+  }
+
   Future<void> _generate() async {
     final prompt = _controller.text.trim();
     if (prompt.isEmpty) {
@@ -69,7 +88,15 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
       _waitNote = 'بنجهز الصورة…';
     });
 
-    final url = _buildUrl(prompt, DateTime.now().millisecondsSinceEpoch % 1000000000);
+    String usedPrompt = prompt;
+    if (_arabic.hasMatch(prompt)) {
+      setState(() => _waitNote = 'بنترجم الوصف للإنجليزي لنتيجة أدق…');
+      usedPrompt = await _toEnglish(prompt);
+      if (!mounted) return;
+      setState(() => _waitNote = 'بنجهز الصورة…');
+    }
+
+    final url = _buildUrl(usedPrompt, DateTime.now().millisecondsSinceEpoch % 1000000000);
     try {
       var res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 120));
       if (res.statusCode == 402 || res.statusCode == 429) {
@@ -82,7 +109,7 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
       }
       setState(() {
         _bytes = res.bodyBytes;
-        _lastPrompt = prompt;
+        _lastPrompt = usedPrompt;
         _waitNote = null;
       });
       HapticFeedback.lightImpact();
@@ -131,6 +158,19 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
                   hintStyle: TextStyle(fontSize: 13, color: Brand.chromeSilver.withValues(alpha: 0.35)),
                   border: InputBorder.none,
                 ),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Icon(Icons.translate_rounded, size: 13, color: Brand.chromeSilver.withValues(alpha: 0.45)),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      'الوصف بالعربي بيتترجم تلقائي للإنجليزي - الإنجليزي بيدي نتيجة أدق',
+                      style: TextStyle(fontSize: 10.5, color: Brand.chromeSilver.withValues(alpha: 0.45)),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               Row(
