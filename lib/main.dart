@@ -219,7 +219,17 @@ class _AppShellState extends State<AppShell> {
         duration: const Duration(milliseconds: 260),
         child: KeyedSubtree(key: ValueKey(_index), child: _body()),
       ),
-      bottomNavigationBar: SafeArea(
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0x0008090E), Color(0xE608090E), Color(0xFF08090E)],
+            stops: [0.0, 0.45, 1.0],
+          ),
+        ),
+        padding: const EdgeInsets.only(top: 26),
+        child: SafeArea(
         minimum: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         child: Container(
           height: 66,
@@ -248,6 +258,7 @@ class _AppShellState extends State<AppShell> {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

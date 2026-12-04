@@ -23,6 +23,13 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
   Uint8List? _bytes;
   String? _lastPrompt;
 
+  static const _examples = <String>[
+    'صورة سينمائية لشارع مصري قديم وقت المغرب',
+    'بورتريه نيون لشاب في القاهرة الجديدة',
+    'جبال الفيوم في الضباب، ألوان باردة',
+    'لوجو بسيط لهلال أزرق كهربائي',
+  ];
+
   static const _sizes = {
     '1:1': [1024, 1024],
     '3:4': [768, 1024],
@@ -209,6 +216,26 @@ class _ImageStudioScreenState extends State<ImageStudioScreen> {
                   'الصور مجانية وبدون أي مفتاح. الحد ٤٥ ثانية بين كل صورة.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12, color: Brand.chromeSilver.withValues(alpha: 0.5)),
+                ),
+                const SizedBox(height: 18),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text('جرّب واحد من دول', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Brand.chromeSilver.withValues(alpha: 0.45))),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final ex in _examples)
+                      ActionChip(
+                        label: Text(ex, style: const TextStyle(fontSize: 11.5)),
+                        onPressed: () {
+                          HapticFeedback.selectionClick();
+                          setState(() => _controller.text = ex);
+                        },
+                      ),
+                  ],
                 ),
               ],
             ),
